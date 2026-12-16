@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ElectroMart - electronics online store demo">
+  <title>ElectroMart | Electronics Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============================================
+       1. Header
+  ============================================= -->
+
+  <header class="topbar">
+
+    <a class="brand" href="#">
+      <span class="brand-mark">E</span> ElectroMart
+    </a>
+
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+
+      <button class="login-button" id="adminButton" type="button">
+        Admin
+      </button>
+
+      <div id="authArea">
+        <button class="login-button" id="loginButton" type="button">
+          Login
+        </button>
+      </div>
+
+      <button class="cart-button" id="cartButton" type="button">
+        Cart <span id="cartCount">0</span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- ============================================
+       2. Main Content
+  ============================================= -->
+
+  <main>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+      <div>
+
+        <p class="eyebrow">
+          TECH THAT MOVES WITH YOU
+        </p>
+
+        <h1>
+          Find your next<br>
+          <span>favorite device.</span>
+        </h1>
+
+        <p class="hero-copy">
+          Explore laptops, phones, audio, gaming gear and more.
+        </p>
+
+        <a class="primary-button" href="#products">
+          Shop products
+        </a>
+
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+
+        <div class="hero-orbit"></div>
+
+        <div class="hero-device">E</div>
+
+        <div class="hero-tag">
+          ELECTRONICS<br>
+          MADE SIMPLE
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Products Section -->
+
+    <section class="toolbar" id="products">
+
+      <div>
+
+        <p class="eyebrow">
+          OUR COLLECTION
+        </p>
+
+        <h2>
+          Featured products
+        </h2>
+
+      </div>
+
+      <div class="filters">
+
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search products..."
+          aria-label="Search products"
+        >
+
+        <select
+          id="categoryFilter"
+          aria-label="Filter by category"
+        >
+          <option value="">All categories</option>
+        </select>
+
+      </div>
+
+    </section>
+
+    <p id="resultCount" class="result-count"></p>
+
+    <section
+      id="productGrid"
+      class="product-grid"
+      aria-live="polite"
+    ></section>
+
+
+    <!-- About Section -->
+
+    <section id="about" class="about">
+
+      <div>
+
+        <p class="eyebrow">
+          ABOUT ELECTROMART
+        </p>
+
+        <h2>
+          Good technology.<br>
+          Clear choices.
+        </h2>
+
+      </div>
+
+      <p>
+        ElectroMart is an integrated e-commerce platform powered by
+        Node.js, Express and MySQL. Customers can create accounts,
+        browse products, manage their shopping carts, place orders
+        and track their order history. The system also supports
+        database-backed inventory and order processing.
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <!-- ============================================
+       3. Footer
+  ============================================= -->
+
+  <footer>
+    © 2026 ElectroMart · Database Systems Final Project
+  </footer>
+
+
+  <!-- ============================================
+       4. Shopping Cart Modal (with Promo & Payment)
+  ============================================= -->
+
+  <div class="cart-overlay" id="cartOverlay">
+
+    <div class="cart-modal">
+
+      <div class="cart-header">
+
+        <div>
+
+          <p class="eyebrow">
+            YOUR SHOPPING
+          </p>
+
+          <h2>
+            Shopping Cart
+          </h2>
+
+        </div>
+
+        <button
+          class="cart-close"
+          id="closeCart"
+          type="button"
+        >
+          &times;
+        </button>
+
+      </div>
+
+      <div
+        class="cart-items"
+        id="cartItems"
+      ></div>
+
+      <div class="checkout-options">
+
+        <div class="checkout-field">
+          <label for="checkoutPromoCode">Promo Code (Optional)</label>
+          <input
+            type="text"
+            id="checkoutPromoCode"
+            placeholder="e.g. WELCOME10"
+          >
+        </div>
+
+        <div class="checkout-field">
+          <label for="checkoutPaymentMethod">Payment Method</label>
+          <select id="checkoutPaymentMethod">
+            <option value="COD">Cash on Delivery (COD)</option>
+            <option value="Card">Card</option>
+            <option value="Wallet">Wallet</option>
+          </select>
+        </div>
+
+        <div class="checkout-field">
+          <label for="checkoutAddress">Shipping Address</label>
+<input type="text" id="checkoutAddress" placeholder="Enter shipping address" />
+          <label for="checkoutAddress">Shipping Address (Optional if saved)</label>
+          <input
+            type="text"
+            id="checkoutAddress"
+            placeholder="Use saved profile address or enter new one"
+          >
+        </div>
+
+      </div>
+
+      <div class="cart-footer">
+
+        <div class="cart-total">
+
+          <span>Total:</span>
+
+          <strong id="cartTotal">
+            EGP 0
+          </strong>
+
+        </div>
+
+        <button
+          class="continue-button"
+          id="continueShopping"
+          type="button"
+        >
+          Continue Shopping
+        </button>
+
+        <button
+          class="checkout-button"
+          id="checkoutButton"
+          type="button"
+        >
+          Proceed to Checkout
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================
+       5. Customer Login Modal
+  ============================================= -->
+
+  <div class="login-overlay" id="loginOverlay">
+
+    <div class="login-modal">
+
+      <div class="login-header">
+
+        <div>
+
+          <p class="eyebrow">
+            WELCOME BACK
+          </p>
+
+          <h2>
+            Customer Login
+          </h2>
+
+        </div>
+
+        <button
+          class="login-close"
+          id="closeLogin"
+          type="button"
+        >
+          &times;
+        </button>
+
+      </div>
+
+      <form id="loginForm">
+
+        <label for="loginEmail">
+          Email Address
+        </label>
+
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+
+        <label for="loginPassword">
+          Password
+        </label>
+
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <p
+          id="loginMessage"
+          class="login-message"
+        ></p>
+
+        <button
+          type="submit"
+          class="login-submit"
+        >
+          Login
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================
+       6. Customer Sign Up Modal
+  ============================================= -->
+
+  <div class="login-overlay" id="signupOverlay">
+
+    <div class="login-modal">
+
+      <div class="login-header">
+
+        <div>
+
+          <p class="eyebrow">
+            JOIN ELECTROMART
+          </p>
+
+          <h2>
+            Create Account
+          </h2>
+
+        </div>
+
+        <button
+          class="login-close"
+          id="closeSignup"
+          type="button"
+        >
+          &times;
+        </button>
+
+      </div>
+
+      <form id="signupForm">
+
+        <label for="signupName">
+          Full Name
+        </label>
+
+        <input
+          type="text"
+          id="signupName"
+          placeholder="Enter your full name"
+          maxlength="100"
+          autocomplete="name"
+          required
+        >
+
+        <label for="signupEmail">
+          Email Address
+        </label>
+
+        <input
+          type="email"
+          id="signupEmail"
+          placeholder="Enter your email"
+          maxlength="150"
+          autocomplete="email"
+          required
+        >
+
+        <label for="signupPhone">
+          Phone Number
+        </label>
+
+        <input
+          type="tel"
+          id="signupPhone"
+          placeholder="Enter your phone number"
+          maxlength="20"
+          autocomplete="tel"
+        >
+
+        <label for="signupAddress">
+          Address
+        </label>
+
+        <input
+          type="text"
+          id="signupAddress"
+          placeholder="Enter your address"
+          maxlength="255"
+          autocomplete="street-address"
+        >
+
+        <label for="signupPassword">
+          Password
+        </label>
+
+        <input
+          type="password"
+          id="signupPassword"
+          placeholder="Create a password"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
+
+        <label for="signupConfirmPassword">
+          Confirm Password
+        </label>
+
+        <input
+          type="password"
+          id="signupConfirmPassword"
+          placeholder="Confirm your password"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
+
+        <p
+          id="signupMessage"
+          class="login-message"
+        ></p>
+
+        <button
+          type="submit"
+          class="login-submit"
+        >
+          Create Account
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================
+       7. Edit Customer Profile Modal
+  ============================================= -->
+
+  <div class="login-overlay" id="profileOverlay">
+
+    <div class="login-modal">
+
+      <div class="login-header">
+
+        <div>
+
+          <p class="eyebrow">
+            YOUR ACCOUNT
+          </p>
+
+          <h2>
+            Edit Profile
+          </h2>
+
+        </div>
+
+        <button
+          class="login-close"
+          id="closeProfile"
+          type="button"
+        >
+          &times;
+        </button>
+
+      </div>
+
+      <form id="profileForm">
+
+        <label for="profileName">
+          Full Name
+        </label>
+
+        <input
+          type="text"
+          id="profileName"
+          placeholder="Enter your full name"
+          maxlength="100"
+          autocomplete="name"
+          required
+        >
+
+        <label for="profileEmail">
+          Email Address
+        </label>
+
+        <input
+          type="email"
+          id="profileEmail"
+          placeholder="Enter your email"
+          maxlength="150"
+          autocomplete="email"
+          required
+        >
+
+        <label for="profilePhone">
+          Phone Number
+        </label>
+
+        <input
+          type="tel"
+          id="profilePhone"
+          placeholder="Enter your phone number"
+          maxlength="20"
+          autocomplete="tel"
+        >
+
+        <label for="profileAddress">
+          Address
+        </label>
+
+        <input
+          type="text"
+          id="profileAddress"
+          placeholder="Enter your address"
+          maxlength="255"
+          autocomplete="street-address"
+        >
+
+        <label for="profilePassword">New Password</label>
+        <input
+          type="password"
+          id="profilePassword"
+          placeholder="New Password"
+          minlength="6"
+          autocomplete="new-password"
+        >
+
+        <p
+          id="profileMessage"
+          class="login-message"
+        ></p>
+
+        <button
+          type="submit"
+          class="login-submit"
+        >
+          Save Changes
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================
+       8. My Orders Modal
+  ============================================= -->
+
+  <div
+    class="orders-overlay"
+    id="ordersOverlay"
+  >
+
+    <div class="orders-modal">
+
+      <div class="orders-header">
+
+        <div>
+
+          <p class="eyebrow">
+            YOUR ACCOUNT
+          </p>
+
+          <h2>
+            My Orders
+          </h2>
+
+        </div>
+
+        <button
+          class="orders-close"
+          id="closeOrders"
+          type="button"
+        >
+          &times;
+        </button>
+
+      </div>
+
+      <div
+        id="ordersContent"
+        class="orders-content"
+      >
+        <p>Loading orders...</p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================
+       9. Admin Dashboard Modal (A1 - A5)
+  ============================================= -->
+
+  <div class="admin-overlay" id="adminOverlay">
+
+    <div class="admin-modal">
+
+      <div class="admin-header">
+
+        <div>
+          <p class="eyebrow">STORE MANAGEMENT</p>
+          <h2>Admin Dashboard</h2>
+          <p id="adminStatusText" class="admin-subtext">Not logged in as admin</p>
+        </div>
+
+        <div class="admin-header-actions">
+          <button type="button" class="logout-button" id="adminLogoutBtn" style="display:none;">
+            Admin Logout
+          </button>
+          <button type="button" class="orders-close" id="closeAdmin">&times;</button>
+        </div>
+
+      </div>
+
+      <!-- Admin Login & Create Account View -->
+      <div id="adminLoginPanel" class="admin-panel">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" id="adminLoginTabBtn">Admin Login</button>
+          <button type="button" class="admin-tab" id="adminRegisterTabBtn">Create Admin Account</button>
+        </div>
+
+        <form id="adminLoginForm" class="admin-form-grid">
+          <div class="checkout-field">
+            <label for="adminEmail">Admin Email</label>
+            <input type="email" id="adminEmail" placeholder="Enter admin email" required>
+          </div>
+          <div class="checkout-field">
+            <label for="adminPassword">Admin Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+          </div>
+          <div class="checkout-field full-span">
+            <p id="adminLoginMessage" class="login-message"></p>
+            <button type="submit" class="login-submit">Login to Admin</button>
+          </div>
+        </form>
+
+        <form id="adminRegisterForm" class="admin-form-grid" style="display:none;">
+          <div class="checkout-field">
+            <label for="adminRegName">Full Name</label>
+            <input type="text" id="adminRegName" placeholder="Enter admin full name" required>
+          </div>
+          <div class="checkout-field">
+            <label for="adminRegEmail">Admin Email</label>
+            <input type="email" id="adminRegEmail" placeholder="Enter admin email" required>
+          </div>
+          <div class="checkout-field full-span">
+            <label for="adminRegPassword">Admin Password</label>
+            <input type="password" id="adminRegPassword" placeholder="Create admin password (min 6 chars)" minlength="6" required>
+          </div>
+          <div class="checkout-field full-span">
+            <p id="adminRegisterMessage" class="login-message"></p>
+            <button type="submit" class="login-submit">Create Admin Account</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Admin Workspace -->
+      <div id="adminWorkspace" style="display:none;">
+
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab active" data-tab="products">A1: Products</button>
+          <button type="button" class="admin-tab" data-tab="stock">A2/A3: Stock & Suppliers</button>
+          <button type="button" class="admin-tab" data-tab="promos">A4: Promo Codes</button>
+          <button type="button" class="admin-tab" data-tab="reports">A5: Reports</button>
+        </div>
+
+        <!-- Tab 1: Products (A1) -->
+        <section id="adminTab-products" class="admin-tab-panel active">
+          <h3>Create / Edit Product</h3>
+          <form id="adminProductForm" class="admin-form-grid">
+            <input type="hidden" id="editProductId">
+
+            <div class="checkout-field">
+              <label for="admProdName">Product Name</label>
+              <input type="text" id="admProdName" required>
+            </div>
+
+            <div class="checkout-field">
+              <label for="admProdPrice">Price (EGP)</label>
+              <input type="number" id="admProdPrice" step="0.01" min="0.01" required>
+            </div>
+
+            <div class="checkout-field">
+              <label for="admProdStock">Initial Stock</label>
+              <input type="number" id="admProdStock" min="0" value="10" required>
+            </div>
+
+            <div class="checkout-field">
+              <label for="admProdReorder">Reorder Level</label>
+              <input type="number" id="admProdReorder" min="0" value="5" required>
+            </div>
+
+            <div class="checkout-field">
+              <label for="admProdCategory">Category</label>
+              <select id="admProdCategory" required></select>
+            </div>
+
+            <div class="checkout-field">
+              <label for="admProdBrand">Brand</label>
+              <select id="admProdBrand" required></select>
+            </div>
+
+            <div class="checkout-field">
+              <label for="admProdActive">Status</label>
+              <select id="admProdActive">
+                <option value="1">Active</option>
+                <option value="0">Inactive</option>
+              </select>
+            </div>
+
+            <div class="checkout-field full-span">
+              <label for="admProdDesc">Description</label>
+              <input type="text" id="admProdDesc">
+            </div>
+
+            <div class="checkout-field full-span admin-inline-btns">
+              <button type="submit" class="login-submit" id="saveProductBtn">Save Product</button>
+              <button type="button" class="continue-button" id="resetProductFormBtn">Clear Form</button>
+            </div>
+          </form>
+
+          <h3 class="admin-section-title">All Products</h3>
+          <div id="adminProductsList" class="admin-table-wrap"></div>
+        </section>
+
+        <!-- Tab 2: Stock & Supplier Orders (A2 & A3) -->
+        <section id="adminTab-stock" class="admin-tab-panel">
+          <h3>Low Stock & Inventory Overview</h3>
+          <div id="adminStockList" class="admin-table-wrap"></div>
+
+          <h3 class="admin-section-title">Create Supplier Order (Reorder)</h3>
+          <form id="supplierOrderForm" class="admin-form-grid">
+            <div class="checkout-field">
+              <label for="supOrderSupplier">Supplier</label>
+              <select id="supOrderSupplier" required></select>
+            </div>
+            <div class="checkout-field">
+              <label for="supOrderProduct">Product</label>
+              <select id="supOrderProduct" required></select>
+            </div>
+            <div class="checkout-field">
+              <label for="supOrderQty">Quantity Ordered</label>
+              <input type="number" id="supOrderQty" min="1" value="10" required>
+            </div>
+            <div class="checkout-field">
+              <label for="supOrderCost">Unit Cost (EGP)</label>
+              <input type="number" id="supOrderCost" step="0.01" min="0.01" required>
+            </div>
+            <div class="checkout-field">
+              <label for="supOrderExpected">Expected Date</label>
+              <input type="date" id="supOrderExpected">
+            </div>
+            <div class="checkout-field full-span">
+              <button type="submit" class="login-submit">Place Supplier Order</button>
+            </div>
+          </form>
+
+          <h3 class="admin-section-title">Supplier Orders & Receive Confirmation (A3)</h3>
+          <div id="adminSupplierOrdersList" class="admin-table-wrap"></div>
+        </section>
+
+        <!-- Tab 3: Promo Codes (A4) -->
+        <section id="adminTab-promos" class="admin-tab-panel">
+          <h3>Create Promo Code</h3>
+          <form id="promoCodeForm" class="admin-form-grid">
+            <div class="checkout-field">
+              <label for="promoCodeInput">Code</label>
+              <input type="text" id="promoCodeInput" placeholder="SUMMER25" required>
+            </div>
+            <div class="checkout-field">
+              <label for="promoTypeInput">Discount Type</label>
+              <select id="promoTypeInput">
+                <option value="Percentage">Percentage</option>
+                <option value="Fixed">Fixed</option>
+              </select>
+            </div>
+            <div class="checkout-field">
+              <label for="promoValueInput">Discount Value</label>
+              <input type="number" id="promoValueInput" step="0.01" min="0.01" required>
+            </div>
+            <div class="checkout-field">
+              <label for="promoLimitInput">Usage Limit (Optional)</label>
+              <input type="number" id="promoLimitInput" min="1" placeholder="e.g. 50">
+            </div>
+            <div class="checkout-field">
+              <label for="promoStartInput">Start Date</label>
+              <input type="datetime-local" id="promoStartInput" required>
+            </div>
+            <div class="checkout-field">
+              <label for="promoEndInput">End Date</label>
+              <input type="datetime-local" id="promoEndInput" required>
+            </div>
+            <div class="checkout-field full-span">
+              <button type="submit" class="login-submit">Create Promo Code</button>
+            </div>
+          </form>
+
+          <h3 class="admin-section-title">Existing Promo Codes</h3>
+          <div id="adminPromosList" class="admin-table-wrap"></div>
+        </section>
+
+        <!-- Tab 4: Reports (A5) -->
+        <section id="adminTab-reports" class="admin-tab-panel">
+          <div id="adminReportsContent"></div>
+        </section>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================
+       10. Toast Notification
+  ============================================= -->
+
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+  ></div>
+
+
+  <!-- ============================================
+       11. JavaScript
+  ============================================= -->
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>
